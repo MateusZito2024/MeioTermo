@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meio Termo | Custódia Intergaláctica de Pagamentos</title>
+    
+    <style>
+        /* Cores e Variáveis Cósmicas */
+        :root {
+            --cor-fundo: #0a0a1a; /* Preto Sideral Profundo */
+            --cor-primaria: #00e0ff; /* Ciano Neon / Energia */
+            --cor-secundaria: #8a2be2; /* Violeta Elétrico / Profundidade */
+            --cor-texto: #e0e0ff; /* Branco Suave / Estrelas */
+            --cor-card: #15152c; /* Azul Meia-Noite Escuro para Cartões */
+        }
+
+        /* Estilos Globais e Reset */
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            overflow-x: hidden; /* Previne barras de rolagem laterais */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Efeito de Gradiente de Fundo (Simulando o Espaço) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(20, 20, 50, 0.4) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(50, 20, 80, 0.4) 0%, transparent 50%);
+            pointer-events: none; /* Permite interação com o conteúdo */
+            z-index: -1;
+        }
+
+        /* Cabeçalho (Header) */
+        header {
+            background-color: rgba(0, 0, 0, 0.5); /* Fundo semi-transparente */
+            backdrop-filter: blur(5px);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--cor-secundaria);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--cor-primaria);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(0, 224, 255, 0.6); /* Brilho Neon */
+        }
+
+        /* Seção Principal (Hero Section) */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--cor-fundo) 0%, var(--cor-card) 100%);
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            font-weight: 900;
+            /* Texto com gradiente futurista */
+            background: -webkit-linear-gradient(45deg, var(--cor-primaria), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 50px;
+            color: var(--cor-texto);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Botão de Ação (CTA) */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--cor-secundaria) 0%, var(--cor-primaria) 100%);
+            color: var(--cor-fundo);
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px; /* Borda curva para look futurista */
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(0, 224, 255, 0.5); /* Brilho sutil */
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--cor-primaria);
+        }
+
+        /* Seção Como Funciona (A Jornada) */
+        .jornada {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .jornada h2 {
+            font-size: 3em;
+            color: var(--cor-primaria);
+            margin-bottom: 70px;
+            text-shadow: 0 0 10px rgba(0, 224, 255, 0.4);
+        }
+
+        .passos {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .passo {
+            background-color: var(--cor-card);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--cor-secundaria);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); /* Profundidade */
+            width: 33%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .passo:hover {
+            transform: translateY(-10px);
+            border-color: var(--cor-primaria);
+        }
+
+        .passo h3 {
+            font-size: 1.8em;
+            color: var(--cor-primaria);
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .passo .icone-ficticio {
+            font-size: 4em;
+            display: block;
+            /* Gradiente no número/ícone para efeito futurista */
+            background: linear-gradient(45deg, var(--cor-primaria), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 992px) {
+            .passos {
+                flex-direction: column;
+                align-items: center;
+            }
+            .passo {
+                width: 90%;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 3em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">MEIO TERMO</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Transação Garantida. Futuro Definido.</h1>
+            <p>O seu porto seguro no universo dos serviços. A **Meio Termo** é a câmara de custódia que protege o seu pagamento e a sua entrega, com transparência e tecnologia.</p>
+            <a href="#" class="cta-button">Iniciar Protocolo de Transação</a>
+        </div>
+    </section>
+
+    <section class="jornada">
+        <div class="container">
+            <h2>A Jornada de Pagamento Segura</h2>
+            <div class="passos">
+                
+                <div class="passo">
+                    <span class="icone-ficticio">⦿</span> 
+                    <h3>Ativação de Fundo</h3>
+                    <p>O Contratante deposita. O valor é digitalizado e armazenado em nossa **Custódia Segura**. A transação está agora blindada.</p>
+                </div>
+                
+                <div class="passo">
+                    <span class="icone-ficticio">Ξ</span>
+                    <h3>Execução de Serviço</h3>
+                    <p>O Prestador inicia a missão com 100% de certeza do recebimento. O nosso sistema monitora o status em tempo real.</p>
+                </div>
+                
+                <div class="passo">
+                    <span class="icone-ficticio">⊛</span>
+                    <h3>Liberação Estelar</h3>
+                    <p>Com o aval de ambas as partes, o fundo é liberado instantaneamente. Missão concluída com sucesso e segurança mútua.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
